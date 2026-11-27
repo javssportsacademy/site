@@ -20,7 +20,7 @@ const STATS = [
     color: "text-red-500",
   },
   {
-    value: FOUNDER_DATA.childrenCoached.replace(" Children Coached", "+"),
+    value: FOUNDER_DATA.childrenCoached.replace(" Children Coached", ""),
     label: "Children Coached",
     subtext: "Grassroots Movement to Competitive Squads",
     icon: Users,

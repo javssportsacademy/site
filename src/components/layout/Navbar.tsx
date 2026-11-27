@@ -28,6 +28,7 @@ import {
   CircleDot,
   Compass,
   Award,
+  Swords,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -217,7 +218,14 @@ const CENTRES_ITEMS: DropdownItem[] = ACADEMY_LOCATIONS.map((loc) => ({
   title: loc.name,
   subtitle: loc.navSubtitle || `${loc.area} — ${loc.timing}`,
   href: `/contact#${loc.id}`,
-  icon: loc.id === "thiruverkadu" ? MapPin : loc.id === "iyyappanthangal" ? Building2 : Flame,
+  icon:
+    loc.id === "thiruverkadu"
+      ? MapPin
+      : loc.id === "iyyappanthangal"
+      ? Building2
+      : loc.id === "thiruverkadu-silambam-karate"
+      ? Swords
+      : Flame,
   badge: loc.badge,
 }));
 

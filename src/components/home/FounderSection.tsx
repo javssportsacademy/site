@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Award, CheckCircle2, ArrowRight, ShieldCheck, Tv, Video, Play, Camera, Sparkles } from "lucide-react";
 import { YoutubeIcon } from "@/components/shared/SocialIcons";
 import { Button } from "@/components/ui/button";
@@ -15,38 +16,38 @@ export function FounderSection() {
           {/* Left Column: Founder Portrait & Vital Stats Card */}
           <div className="lg:col-span-5 space-y-4">
             <div className="p-6 sm:p-7 rounded-3xl bg-card border border-border shadow-xl space-y-5">
-              {/* Photo Frame Placeholder */}
-              <div className="relative aspect-4/5 w-full rounded-2xl bg-gradient-to-tr from-muted via-card to-amber-500/10 border border-border overflow-hidden flex flex-col items-center justify-between p-5 text-center group">
-                <div className="w-full flex items-center justify-between">
-                  <Badge variant="default" className="text-[10px] font-bold uppercase tracking-wider bg-brand-primary text-white">
-                    Verified Director
+              {/* Founder Portrait Frame */}
+              <div className="relative aspect-4/5 w-full rounded-2xl overflow-hidden border border-border shadow-md group bg-muted">
+                <Image
+                  src="/images/founder-portrait.jpg"
+                  alt={`${FOUNDER_DATA.name} (${FOUNDER_DATA.role}) addressing audience at sports conference`}
+                  fill
+                  className="object-cover object-[center_68%] group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                />
+
+                {/* Subtle gradient overlay at bottom for contrast */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent pointer-events-none" />
+
+                {/* Verified Director Badge */}
+                <div className="absolute top-3 right-3 z-10">
+                  <Badge variant="default" className="text-[10px] font-bold uppercase tracking-wider bg-brand-primary text-white shadow-sm flex items-center gap-1">
+                    <ShieldCheck className="h-3 w-3" />
+                    <span>Verified Director</span>
                   </Badge>
-                  <span className="text-[10px] font-mono text-muted-foreground">Chennai, TN</span>
                 </div>
 
-                <div className="my-auto flex flex-col items-center justify-center space-y-3">
-                  <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-tr from-brand-primary via-amber-600 to-amber-700 p-1 shadow-md shadow-brand-primary/20">
-                    <div className="w-full h-full rounded-[22px] bg-card flex flex-col items-center justify-center text-foreground">
-                      <span className="text-3xl sm:text-4xl font-black text-brand-primary font-mono">MJ</span>
-                      <span className="text-[9px] uppercase font-bold text-muted-foreground mt-0.5">Head Coach</span>
-                    </div>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-black uppercase text-foreground tracking-tight">
-                      {FOUNDER_DATA.name}
-                    </h3>
-                    <p className="text-xs font-bold text-brand-primary uppercase tracking-wider mt-0.5">
-                      {FOUNDER_DATA.role}
-                    </p>
-                    <p className="text-[11px] text-muted-foreground font-mono mt-0.5">
-                      {FOUNDER_DATA.qualifications}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="w-full py-1.5 px-3 rounded-xl bg-background/80 backdrop-blur-xs border border-border text-[10px] font-mono text-muted-foreground flex items-center justify-center gap-1.5 shadow-2xs">
-                  <Camera className="h-3 w-3 text-brand-primary" />
-                  <span>[ Founder Portrait Placeholder ]</span>
+                {/* Bottom Credential Overlay */}
+                <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 z-10 text-white space-y-1">
+                  <p className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white drop-shadow-sm">
+                    {FOUNDER_DATA.name}
+                  </p>
+                  <p className="text-xs font-bold text-amber-400 uppercase tracking-wider">
+                    {FOUNDER_DATA.qualifications}
+                  </p>
+                  <p className="text-[11px] text-white/80 font-mono">
+                    {FOUNDER_DATA.playingBackground}
+                  </p>
                 </div>
               </div>
 
@@ -57,7 +58,7 @@ export function FounderSection() {
                   <p className="text-[10px] font-bold uppercase text-muted-foreground mt-0.5">League Play</p>
                 </div>
                 <div className="p-3 rounded-2xl bg-muted/40 border border-border">
-                  <p className="text-xl font-black text-foreground font-mono">{FOUNDER_DATA.childrenCoached.replace(" Children Coached", "+")}</p>
+                  <p className="text-xl font-black text-foreground font-mono">{FOUNDER_DATA.childrenCoached.replace(" Children Coached", "")}</p>
                   <p className="text-[10px] font-bold uppercase text-muted-foreground mt-0.5">Athletes Coached</p>
                 </div>
               </div>

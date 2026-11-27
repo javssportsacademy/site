@@ -49,6 +49,15 @@ export interface MediaEpisode {
   viewsOrBadge: string;
 }
 
+export interface LocationInstructor {
+  name: string;
+  credentials: string;
+  phone: string;
+  rawPhone: string;
+  quote?: string;
+  ctaText?: string;
+}
+
 export interface AcademyLocation {
   id: string;
   name: string;
@@ -62,6 +71,7 @@ export interface AcademyLocation {
   mapEmbedOrDirectionsUrl: string;
   navSubtitle?: string;
   badge?: string;
+  instructor?: LocationInstructor;
 }
 
 export interface TrialBookingPayload {

@@ -9,7 +9,8 @@ import {
   ACADEMY_LOCATIONS,
   LOCATIONS_PREVIEW_BADGE,
   LOCATIONS_PREVIEW_HEADING,
-  LOCATIONS_PREVIEW_SUBTITLE
+  LOCATIONS_PREVIEW_SUBTITLE,
+  CALL_INSTRUCTOR_LABEL,
 } from "@/lib/constants/locations";
 import { TrialBookingModal } from "@/components/shared/TrialBookingModal";
 
@@ -23,7 +24,7 @@ export function LocationsPreview() {
           subtitle={LOCATIONS_PREVIEW_SUBTITLE}
         />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8 mb-12">
           {ACADEMY_LOCATIONS.map((loc) => (
             <Card
               key={loc.id}
@@ -68,6 +69,22 @@ export function LocationsPreview() {
                     ))}
                   </ul>
                 </div>
+
+                {loc.instructor && (
+                  <div className="p-3 rounded-xl bg-amber-500/10 border border-brand-primary/20 space-y-1">
+                    <div className="flex items-center justify-between gap-1">
+                      <p className="text-xs font-bold text-foreground">
+                        {loc.instructor.name}
+                      </p>
+                      <span className="text-[11px] font-mono text-brand-primary font-bold">
+                        {loc.instructor.phone}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-muted-foreground line-clamp-1">
+                      {loc.instructor.credentials}
+                    </p>
+                  </div>
+                )}
               </CardContent>
 
               <CardFooter className="p-8 pt-0 border-t border-border flex flex-wrap gap-3">
@@ -91,6 +108,15 @@ export function LocationsPreview() {
                     <span>Get Directions</span>
                   </a>
                 </Button>
+
+                {loc.instructor && (
+                  <Button asChild variant="outline" size="sm" className="font-bold border-brand-primary/40 text-brand-primary hover:bg-brand-primary hover:text-white gap-1.5 shadow-2xs">
+                    <a href={`tel:+${loc.instructor.rawPhone}`}>
+                      <Phone className="h-3.5 w-3.5" />
+                      <span>{CALL_INSTRUCTOR_LABEL}</span>
+                    </a>
+                  </Button>
+                )}
               </CardFooter>
             </Card>
           ))}

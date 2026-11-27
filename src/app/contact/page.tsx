@@ -9,6 +9,11 @@ import {
   ACADEMY_TRAINING_SCHEDULE_LABEL,
   ACADEMY_TRAINING_SCHEDULE_TITLE,
   ACADEMY_TRAINING_SCHEDULE_SUBTEXT,
+  INSTRUCTOR_SECTION_TITLE,
+  CALL_INSTRUCTOR_LABEL,
+  WHATSAPP_INSTRUCTOR_LABEL,
+  SILAMBAM_KARATE_SPORT_NAME,
+  FITNESS_CONDITIONING_SPORT_NAME,
 } from "@/lib/constants/locations";
 import { SPORTS_LIST } from "@/lib/constants/sports";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -31,6 +36,7 @@ import {
   WHATSAPP_PRIMARY_NUMBER,
   PRIMARY_EMAIL,
   getTrialBookingWhatsAppUrl,
+  getInstructorWhatsAppUrl,
 } from "@/lib/whatsapp";
 
 export default function ContactPage() {
@@ -172,6 +178,63 @@ export default function ContactPage() {
                       ))}
                     </ul>
                   </div>
+
+                  {loc.instructor && (
+                    <div className="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-brand-primary/30 space-y-3">
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-xs font-bold uppercase tracking-wider text-brand-primary">
+                          {INSTRUCTOR_SECTION_TITLE}
+                        </p>
+                        {loc.badge && (
+                          <Badge variant="outline" className="border-brand-primary/40 text-brand-primary text-[10px] font-bold uppercase">
+                            {loc.badge}
+                          </Badge>
+                        )}
+                      </div>
+
+                      <div>
+                        <h4 className="text-base sm:text-lg font-black uppercase text-foreground">
+                          {loc.instructor.name}
+                        </h4>
+                        <p className="text-xs font-bold text-amber-700 dark:text-amber-400 mt-0.5">
+                          {loc.instructor.credentials}
+                        </p>
+                        {loc.instructor.quote && (
+                          <p className="text-xs italic text-muted-foreground mt-2 border-l-2 border-brand-primary pl-2.5">
+                            &ldquo;{loc.instructor.quote}&rdquo;
+                          </p>
+                        )}
+                      </div>
+
+                      <div className="pt-2 border-t border-border/80 flex flex-wrap items-center justify-between gap-3">
+                        <div className="text-xs text-foreground font-semibold">
+                          <span>{loc.instructor.ctaText}:</span>
+                          <span className="block font-mono font-bold text-sm text-brand-primary">
+                            {loc.instructor.phone}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-2">
+                          <a
+                            href={`tel:+${loc.instructor.rawPhone}`}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-card border border-border hover:bg-muted text-foreground text-xs font-bold transition-colors shadow-2xs"
+                          >
+                            <Phone className="h-3.5 w-3.5 text-brand-primary" />
+                            <span>{CALL_INSTRUCTOR_LABEL}</span>
+                          </a>
+                          <a
+                            href={getInstructorWhatsAppUrl(loc.instructor.rawPhone, loc.instructor.name, loc.name)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-2xs"
+                          >
+                            <MessageCircle className="h-3.5 w-3.5" />
+                            <span>{WHATSAPP_INSTRUCTOR_LABEL}</span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </Card>
               ))}
             </div>
@@ -237,8 +300,11 @@ export default function ContactPage() {
                             {s.name}
                           </option>
                         ))}
-                        <option value="Fitness & Conditioning" className="bg-card text-foreground">
-                          Fitness & Conditioning
+                        <option value={FITNESS_CONDITIONING_SPORT_NAME} className="bg-card text-foreground">
+                          {FITNESS_CONDITIONING_SPORT_NAME}
+                        </option>
+                        <option value={SILAMBAM_KARATE_SPORT_NAME} className="bg-card text-foreground">
+                          {SILAMBAM_KARATE_SPORT_NAME}
                         </option>
                       </select>
                     </div>

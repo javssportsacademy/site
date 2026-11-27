@@ -17,7 +17,7 @@ const PROOF_POINTS = [
     icon: Shield,
   },
   {
-    value: FOUNDER_DATA.childrenCoached.replace(" Children Coached", "+"),
+    value: FOUNDER_DATA.childrenCoached.replace(" Children Coached", ""),
     title: "Children Coached",
     detail: "Grassroots movement to competitive tournament squads.",
     icon: Users,

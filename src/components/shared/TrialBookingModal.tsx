@@ -12,7 +12,11 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { SPORTS_LIST } from "@/lib/constants/sports";
-import { ACADEMY_LOCATIONS } from "@/lib/constants/locations";
+import {
+  ACADEMY_LOCATIONS,
+  FITNESS_CONDITIONING_SPORT_NAME,
+  SILAMBAM_KARATE_SPORT_NAME,
+} from "@/lib/constants/locations";
 import { getTrialBookingWhatsAppUrl } from "@/lib/whatsapp";
 
 interface TrialBookingModalProps {
@@ -116,8 +120,11 @@ export function TrialBookingModal({
                     {s.name}
                   </option>
                 ))}
-                <option value="Fitness & Conditioning" className="bg-card text-foreground">
-                  Fitness & Conditioning
+                <option value={FITNESS_CONDITIONING_SPORT_NAME} className="bg-card text-foreground">
+                  {FITNESS_CONDITIONING_SPORT_NAME}
+                </option>
+                <option value={SILAMBAM_KARATE_SPORT_NAME} className="bg-card text-foreground">
+                  {SILAMBAM_KARATE_SPORT_NAME}
                 </option>
               </select>
             </div>

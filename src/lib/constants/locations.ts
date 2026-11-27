@@ -57,18 +57,51 @@ export const ACADEMY_LOCATIONS: AcademyLocation[] = [
     mapEmbedOrDirectionsUrl: "https://maps.google.com/?q=Avadi+Chennai+Tamil+Nadu",
     navSubtitle: "Avadi — Morning 5:45 AM to 7:00 AM athletic conditioning",
     badge: "Morning Fitness"
+  },
+  {
+    id: "thiruverkadu-silambam-karate",
+    name: "Silambam & Karate Session (Thiruverkadu)",
+    area: "Thiruverkadu, West Chennai",
+    address: "349C+564, Karpagambal Nagar, Thambusamy Nagar, Thiruverkadu, Tamil Nadu 600077",
+    plusCode: "349C+564 Thiruverkadu",
+    phoneNumbers: ["+91 83448 19713", "+91 95001 61690"],
+    email: "javssportsacademy@gmail.com",
+    timing: "Monday & Thursday: 5:30 PM to 7:00 PM",
+    facilities: [
+      "Traditional Porkalai Silambam weapon & footwork mastery (7th Level instruction)",
+      "Karate foundational stances, kata, sparring & practical self-defence (4th Dan Black Belt)",
+      "Strength, stamina, physical conditioning and reflex agility development",
+      "Confidence, focus, mental resilience and self-discipline building"
+    ],
+    mapEmbedOrDirectionsUrl: "https://maps.google.com/?q=349C%2B564+Karpagambal+Nagar+Thambusamy+Nagar+Thiruverkadu+Tamil+Nadu+600077",
+    navSubtitle: "Thiruverkadu — Mon & Thu 5:30 PM to 7:00 PM martial arts",
+    badge: "Silambam & Karate",
+    instructor: {
+      name: "Master Prasanth, B.A.",
+      credentials: "4th Dan Black Belt in Karate | 7th Level Porkalai Silambam",
+      phone: "+91 83448 19713",
+      rawPhone: "918344819713",
+      quote: "Silambam & Karate build strength, confidence and self-discipline.",
+      ctaText: "To join Silambam & Karate, call Master Prasanth"
+    }
   }
 ];
 
 export const ACADEMY_LOCATIONS_COUNT = ACADEMY_LOCATIONS.length;
-export const ACADEMY_LOCATIONS_SUMMARY = "Thiruverkadu, Prestige Bella Vista (Cricket Sessions) & Avadi";
+export const ACADEMY_LOCATIONS_SUMMARY = "Thiruverkadu (Main Academy & Silambam/Karate), Prestige Bella Vista & Avadi";
 export const ACADEMY_LOCATIONS_HEADING = "Our Training Locations & Fitness Hubs in Chennai";
-export const ACADEMY_LOCATIONS_SUBTITLE = "Visit our training centers in Thiruverkadu, Prestige Bella Vista (Cricket Sessions in Iyyappanthangal), and Avadi, or reach out directly to Coach Mohammed Javeed on WhatsApp.";
+export const ACADEMY_LOCATIONS_SUBTITLE = "Visit our training centers in Thiruverkadu (Main Academy & Silambam/Karate), Prestige Bella Vista (Cricket Sessions in Iyyappanthangal), and Avadi, or reach out directly to our coaching team on WhatsApp.";
 
 export const LOCATIONS_PREVIEW_BADGE = "Training Centers";
 export const LOCATIONS_PREVIEW_HEADING = "Where Champions Train in Chennai";
-export const LOCATIONS_PREVIEW_SUBTITLE = "Premier training centers and fitness hubs across Chennai equipped with professional coaching facilities, turf nets, and athletic conditioning grounds.";
+export const LOCATIONS_PREVIEW_SUBTITLE = "Premier training centers, sports sessions and fitness hubs across Chennai equipped with professional coaching facilities, turf nets, martial arts grounds, and athletic conditioning.";
 
 export const ACADEMY_TRAINING_SCHEDULE_LABEL = "Training Schedules";
 export const ACADEMY_TRAINING_SCHEDULE_TITLE = "Flexible Coaching Batches";
 export const ACADEMY_TRAINING_SCHEDULE_SUBTEXT = "Morning & evening sessions planned by age & discipline";
+
+export const INSTRUCTOR_SECTION_TITLE = "Lead Instructor & Direct Admission";
+export const CALL_INSTRUCTOR_LABEL = "Call";
+export const WHATSAPP_INSTRUCTOR_LABEL = "WhatsApp";
+export const SILAMBAM_KARATE_SPORT_NAME = "Silambam & Karate";
+export const FITNESS_CONDITIONING_SPORT_NAME = "Fitness & Conditioning";

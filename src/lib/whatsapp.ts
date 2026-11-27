@@ -47,3 +47,8 @@ export function getPartnershipWhatsAppUrl(type: string, orgName?: string): strin
   const text = `Hi Coach Mohammed Javeed, I would like to discuss a *${type} Sports Partnership* with JAV'S Sports Academy${org}. Please let me know when we can connect.`;
   return createWhatsAppUrl(text);
 }
+
+export function getInstructorWhatsAppUrl(rawPhone: string, instructorName: string, sportSession: string): string {
+  const text = `Hi ${instructorName}, I would like to enquire about joining the ${sportSession} at JAV'S Sports Academy.`;
+  return createWhatsAppUrl(text, rawPhone);
+}
