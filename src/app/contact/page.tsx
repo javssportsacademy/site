@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { SubpageHero } from "@/components/layout/SubpageHero";
 import {
   ACADEMY_LOCATIONS,
@@ -192,17 +193,31 @@ export default function ContactPage() {
                         )}
                       </div>
 
-                      <div>
-                        <h4 className="text-base sm:text-lg font-black uppercase text-foreground">
-                          {loc.instructor.name}
-                        </h4>
-                        <p className="text-xs font-bold text-amber-700 dark:text-amber-400 mt-0.5">
-                          {loc.instructor.credentials}
-                        </p>
-                        {loc.instructor.quote && (
-                          <p className="text-xs italic text-muted-foreground mt-2 border-l-2 border-brand-primary pl-2.5">
-                            &ldquo;{loc.instructor.quote}&rdquo;
+                      <div className="flex items-start justify-between gap-3 sm:gap-4">
+                        <div className="flex-1 min-w-0">
+                          <h4 className="text-base sm:text-lg font-black uppercase text-foreground">
+                            {loc.instructor.name}
+                          </h4>
+                          <p className="text-xs font-bold text-amber-700 dark:text-amber-400 mt-0.5">
+                            {loc.instructor.credentials}
                           </p>
+                          {loc.instructor.quote && (
+                            <p className="text-xs italic text-muted-foreground mt-2 border-l-2 border-brand-primary pl-2.5">
+                              &ldquo;{loc.instructor.quote}&rdquo;
+                            </p>
+                          )}
+                        </div>
+
+                        {loc.instructor.imageSrc && (
+                          <div className="relative w-20 h-24 sm:w-24 sm:h-28 rounded-2xl overflow-hidden border-2 border-brand-primary/40 shadow-sm bg-muted shrink-0">
+                            <Image
+                              src={loc.instructor.imageSrc}
+                              alt={loc.instructor.imageAlt || loc.instructor.name}
+                              fill
+                              className="object-cover object-top"
+                              sizes="(max-width: 640px) 80px, 96px"
+                            />
+                          </div>
                         )}
                       </div>
 

@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { MapPin, Phone, Clock, Navigation, Check, Calendar } from "lucide-react";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
@@ -71,18 +72,31 @@ export function LocationsPreview() {
                 </div>
 
                 {loc.instructor && (
-                  <div className="p-3 rounded-xl bg-amber-500/10 border border-brand-primary/20 space-y-1">
-                    <div className="flex items-center justify-between gap-1">
-                      <p className="text-xs font-bold text-foreground">
-                        {loc.instructor.name}
+                  <div className="p-3 rounded-xl bg-amber-500/10 border border-brand-primary/20 flex items-center gap-3">
+                    {loc.instructor.imageSrc && (
+                      <div className="relative w-12 h-14 rounded-lg overflow-hidden border border-brand-primary/40 shrink-0 bg-muted shadow-2xs">
+                        <Image
+                          src={loc.instructor.imageSrc}
+                          alt={loc.instructor.imageAlt || loc.instructor.name}
+                          fill
+                          className="object-cover object-top"
+                          sizes="48px"
+                        />
+                      </div>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-1">
+                        <p className="text-xs font-bold text-foreground truncate">
+                          {loc.instructor.name}
+                        </p>
+                        <span className="text-[11px] font-mono text-brand-primary font-bold shrink-0">
+                          {loc.instructor.phone}
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">
+                        {loc.instructor.credentials}
                       </p>
-                      <span className="text-[11px] font-mono text-brand-primary font-bold">
-                        {loc.instructor.phone}
-                      </span>
                     </div>
-                    <p className="text-[11px] text-muted-foreground line-clamp-1">
-                      {loc.instructor.credentials}
-                    </p>
                   </div>
                 )}
               </CardContent>

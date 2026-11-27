@@ -82,7 +82,9 @@ export const ACADEMY_LOCATIONS: AcademyLocation[] = [
       phone: "+91 83448 19713",
       rawPhone: "918344819713",
       quote: "Silambam & Karate build strength, confidence and self-discipline.",
-      ctaText: "To join Silambam & Karate, call Master Prasanth"
+      ctaText: "To join Silambam & Karate, call Master Prasanth",
+      imageSrc: "/images/master-prasanth.jpg",
+      imageAlt: "Master Prasanth, B.A. - 4th Dan Black Belt in Karate and 7th Level Porkalai Silambam"
     }
   }
 ];

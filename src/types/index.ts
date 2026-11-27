@@ -56,6 +56,8 @@ export interface LocationInstructor {
   rawPhone: string;
   quote?: string;
   ctaText?: string;
+  imageSrc?: string;
+  imageAlt?: string;
 }
 
 export interface AcademyLocation {
