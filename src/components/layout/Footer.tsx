@@ -151,15 +151,20 @@ export function Footer() {
             <h4 className="text-xs font-bold uppercase tracking-wider text-brand-primary mb-4">
               Chennai Centers
             </h4>
-            <div className="space-y-3.5 text-xs text-muted-foreground">
-              {ACADEMY_LOCATIONS.map((loc, idx) => (
-                <div key={loc.id}>
-                  <p className="font-bold text-foreground mb-0.5">{idx + 1}. {loc.name}</p>
-                  <p className="text-[11px] leading-relaxed">
-                    {loc.address}
-                  </p>
-                </div>
-              ))}
+            <div className="space-y-3 text-xs text-muted-foreground">
+              <ul className="space-y-2 text-xs">
+                {ACADEMY_LOCATIONS.map((loc, idx) => (
+                  <li key={loc.id}>
+                    <Link
+                      href={`/contact#${loc.id}`}
+                      className="group flex items-start gap-1.5 text-foreground/90 hover:text-brand-primary transition-colors font-medium leading-snug"
+                    >
+                      <span className="text-brand-primary font-bold shrink-0">{idx + 1}.</span>
+                      <span className="hover:underline underline-offset-2">{loc.name}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
 
               <div className="pt-2 border-t border-border space-y-1">
                 <a

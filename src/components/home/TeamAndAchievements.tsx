@@ -34,8 +34,8 @@ export function TeamAndAchievements() {
           </div>
         </div>
 
-        {/* 4 Coaching Mentors Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        {/* Specialist Mentors Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-16">
           {COACHING_TEAM.map((coach) => (
             <Card
               key={coach.id}

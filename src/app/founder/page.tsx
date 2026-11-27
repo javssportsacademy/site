@@ -413,7 +413,7 @@ export default function FounderPage() {
             <h4 className="text-xl font-black uppercase text-foreground tracking-tight flex items-center gap-2">
               <Users className="h-5 w-5 text-brand-primary" /> Specialist Coaching Faculty
             </h4>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {COACHING_TEAM.map((coach) => (
                 <Card key={coach.id} className="bg-card border-border shadow-xs hover:shadow-md transition-shadow flex flex-col justify-between">
                   <CardHeader className="p-6 pb-2">

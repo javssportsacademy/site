@@ -12,17 +12,6 @@ export interface CoachMentor {
 
 export const COACHING_TEAM: CoachMentor[] = [
   {
-    id: "mohammed-javeed",
-    name: "Mohammed Javeed",
-    role: "Founder & Director of Operations",
-    credentials: "M.Sc. Computer Science | M.P.Ed.",
-    experience: "10+ Years Coaching & League Play",
-    specialty: "All-Round Development & Wicketkeeping",
-    bio: "Certified by MS Dhoni Cricket Academy (MSDCA) and Coaching Beyond. 10+ years as active wicketkeeper-batsman in TNCA and TDCA leagues. Coached over 500 children across grassroots to competitive squads. Host of '@JavsInbox'.",
-    quoteOrHighlight: "Official Academy Director & Master of Physical Education",
-    badge: "Director"
-  },
-  {
     id: "srinivasan",
     name: "Mr. Srinivasan",
     role: "Pace Bowling Mentor",
