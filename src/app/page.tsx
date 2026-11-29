@@ -9,7 +9,6 @@ import { FounderSection } from "@/components/home/FounderSection";
 import { TeamAndAchievements } from "@/components/home/TeamAndAchievements";
 import { SafeguardingSection } from "@/components/home/SafeguardingSection";
 import { PartnershipsPreview } from "@/components/home/PartnershipsPreview";
-import { LocationsPreview } from "@/components/home/LocationsPreview";
 
 export default function HomePage() {
   return (
@@ -43,9 +42,6 @@ export default function HomePage() {
 
       {/* 10. Bring JAV'S to Your Institution (Institutional Solutions) */}
       <PartnershipsPreview />
-
-      {/* 11. Train With JAV'S (Locations & Verified Enquiry) */}
-      <LocationsPreview />
     </div>
   );
 }

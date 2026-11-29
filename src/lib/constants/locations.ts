@@ -94,10 +94,6 @@ export const ACADEMY_LOCATIONS_SUMMARY = "Thiruverkadu (Main Academy & Silambam/
 export const ACADEMY_LOCATIONS_HEADING = "Our Training Locations & Fitness Hubs in Chennai";
 export const ACADEMY_LOCATIONS_SUBTITLE = "Visit our training centers in Thiruverkadu (Main Academy & Silambam/Karate), Prestige Bella Vista (Cricket Sessions in Iyyappanthangal), and Avadi, or reach out directly to our coaching team on WhatsApp.";
 
-export const LOCATIONS_PREVIEW_BADGE = "Training Centers";
-export const LOCATIONS_PREVIEW_HEADING = "Where Champions Train in Chennai";
-export const LOCATIONS_PREVIEW_SUBTITLE = "Premier training centers, sports sessions and fitness hubs across Chennai equipped with professional coaching facilities, turf nets, martial arts grounds, and athletic conditioning.";
-
 export const ACADEMY_TRAINING_SCHEDULE_LABEL = "Training Schedules";
 export const ACADEMY_TRAINING_SCHEDULE_TITLE = "Flexible Coaching Batches";
 export const ACADEMY_TRAINING_SCHEDULE_SUBTEXT = "Morning & evening sessions planned by age & discipline";
